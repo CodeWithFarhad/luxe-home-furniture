@@ -1,73 +1,160 @@
-# Welcome to your Lovable project
+## Luxe Home Furniture
 
-## Project info
+Beautiful, responsive furniture storefront built with modern React tooling. Browse curated collections, view product details with smooth interactions, and manage your cart with a clean, elegant UI.
 
-**URL**: https://lovable.dev/projects/be96ef7e-18b0-4673-9cde-1189ca2e2512
+<div align="center">
 
-## How can I edit this code?
+[![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite&logoColor=white)](https://vitejs.dev)
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=061A2A)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Components-000000)](https://ui.shadcn.com)
+[![Radix UI](https://img.shields.io/badge/Radix%20UI-Primitives-161618)](https://www.radix-ui.com)
+[![TanStack Query](https://img.shields.io/badge/TanStack%20Query-5-FF4154)](https://tanstack.com/query/latest)
 
-There are several ways of editing your application.
+</div>
 
-**Use Lovable**
+![Banner](./public/background/background.png)
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/be96ef7e-18b0-4673-9cde-1189ca2e2512) and start prompting.
+### Highlights
+- **Modern stack**: React + TypeScript + Vite for fast DX and builds
+- **Pixel-perfect UI**: Tailwind CSS with shadcn/ui and Radix primitives
+- **Interactive UX**: Animations via Tailwind animate keyframes and Framer Motion-ready setup
+- **Cart system**: Context + reducer (add, remove, update quantity, total)
+- **Client routing**: React Router with nested layout and 404 support
+- **Toasts & tooltips**: `sonner` and Radix-based components
+- **Alias imports**: `@` → `./src` for clean imports
+- **Dark mode ready**: Class-based dark mode configuration in Tailwind
 
-Changes made via Lovable will be committed automatically to this repo.
+### Demo
+- Local development instructions below. You can easily deploy to Vercel/Netlify (see Deployment).
 
-**Use your preferred IDE**
+---
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Tech Stack
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- **Framework**: React 18, TypeScript
+- **Build tool**: Vite 5 (`@vitejs/plugin-react-swc`)
+- **Styling**: Tailwind CSS 3, `tailwindcss-animate`, custom theme tokens
+- **UI components**: shadcn/ui (Radix UI under the hood), Lucide Icons, Tabler Icons
+- **Routing**: React Router 6
+- **State & data**: TanStack Query 5 (provider already configured), React Context + `useReducer` for cart
+- **UX utilities**: `sonner` toasts, Embla carousel, Framer Motion (available), date-fns
+- **Validation & forms**: Zod, React Hook Form (available for future forms)
+- **Linting**: ESLint 9 + TypeScript ESLint
 
-Follow these steps:
+## Features
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+- **Home page sections**: hero, collections, featured products, about, features with hover effects, testimonials, CTA, footer
+- **Product detail experience**: rating, features list, price with compare-at, quantity stepper, add to cart
+- **Shopping cart**: list, quantity update, remove item, computed totals, order summary
+- **Responsive**: mobile-first layout with utility classes
+- **Animations**: fade-in, slide-up, scale-in, marquee keyframes in Tailwind config
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## Project Structure
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```txt
+luxe-home furniture/
+├─ public/
+│  └─ background/
+├─ src/
+│  ├─ components/                 # Page sections and UI wrappers
+│  │  └─ ui/                      # shadcn/ui components
+│  ├─ contexts/
+│  │  └─ CartContext.tsx          # Cart reducer and hooks
+│  ├─ pages/                      # Route-level pages
+│  ├─ lib/                        # Utilities
+│  ├─ assets/                     # Images
+│  ├─ main.tsx                    # Router setup
+│  └─ App.tsx                     # Global providers and layout
+└─ vite.config.ts                 # Vite + @ alias
 ```
 
-**Edit a file directly in GitHub**
+### Core Routes
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- `/` → Home
+- `/product/:id` → Product page (example product)
+- `/product-details` → Route for product state via `useLocation`
+- `/cart` → Cart page
+- `*` → Not Found
 
-**Use GitHub Codespaces**
+## Getting Started
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Prerequisites
+- Node.js 18+ recommended
+- npm (or pnpm/yarn if you prefer)
 
-## What technologies are used for this project?
+### Installation
+```bash
+npm install
+```
 
-This project is built with:
+### Development
+```bash
+npm run dev
+```
+Open `http://localhost:8080` (port is set in `vite.config.ts`).
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### Build
+```bash
+npm run build       # production build
+npm run build:dev   # development-mode build
+```
 
-## How can I deploy this project?
+### Preview
+```bash
+npm run preview
+```
 
-Simply open [Lovable](https://lovable.dev/projects/be96ef7e-18b0-4673-9cde-1189ca2e2512) and click on Share -> Publish.
+### Lint
+```bash
+npm run lint
+```
 
-## Can I connect a custom domain to my Lovable project?
+## Configuration Notes
 
-Yes, you can!
+- **Path alias**: `@` → `./src` is configured in `vite.config.ts`.
+- **Tailwind**: Custom colors, fonts, container, radius, keyframes in `tailwind.config.ts`.
+- **Dark mode**: Class-based (`darkMode: ["class"]`), ready to integrate a theme toggle.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## Cart Architecture
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+- The cart is implemented with a reducer and context in `src/contexts/CartContext.tsx`:
+  - Actions: `ADD_TO_CART`, `REMOVE_FROM_CART`, `UPDATE_QUANTITY`, `CLEAR_CART`
+  - Derived state: `total`, `getItemCount()`
+  - Hook: `useCart()` for component-level access
+
+## Deployment
+
+### Vercel
+1. Push to GitHub
+2. Import the repository in Vercel
+3. Framework preset: Vite
+4. Build command: `npm run build` | Output: `dist`
+
+### Netlify
+1. Push to GitHub
+2. New site from Git > select repo
+3. Build command: `npm run build` | Publish directory: `dist`
+
+## Scripts
+
+- `dev`: run local dev server
+- `build`: production build
+- `build:dev`: development-mode build
+- `preview`: preview built app
+- `lint`: run ESLint
+
+## Acknowledgements
+
+- [shadcn/ui](https://ui.shadcn.com)
+- [Radix UI](https://www.radix-ui.com)
+- [Tailwind CSS](https://tailwindcss.com)
+- [TanStack Query](https://tanstack.com/query/latest)
+- [Lucide Icons](https://lucide.dev) and [Tabler Icons](https://tabler.io/icons)
+- [Embla Carousel](https://www.embla-carousel.com)
+
+## License
+
+This project currently has no explicit license. Consider adding one (e.g., MIT) to clarify usage terms.
+
