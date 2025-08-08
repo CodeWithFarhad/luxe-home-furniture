@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Luxury furniture design system - warm amber & gold tones */
+    --background: 42 25% 97%;
+    --foreground: 30 15% 15%;
+
+    --card: 38 20% 96%;
+    --card-foreground: 30 15% 15%;
+
+    --popover: 38 20% 96%;
+    --popover-foreground: 30 15% 15%;
+
+    --primary: 35 80% 45%;
+    --primary-foreground: 42 25% 97%;
+    --primary-glow: 42 85% 65%;
+
+    --secondary: 40 40% 88%;
+    --secondary-foreground: 30 25% 25%;
+
+    --muted: 40 25% 92%;
+    --muted-foreground: 30 10% 45%;
+
+    --accent: 42 65% 75%;
+    --accent-foreground: 30 25% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 42 25% 97%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 35 80% 45%;
+
+    /* Custom furniture brand colors */
+    --amber-warm: 45 95% 65%;
+    --amber-deep: 35 80% 45%;
+    --bronze: 30 45% 35%;
+    --cream: 42 35% 94%;
+    --gold-accent: 42 90% 75%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(35 80% 45%), hsl(42 85% 65%));
+    --gradient-warm: linear-gradient(180deg, hsl(42 35% 94%), hsl(40 25% 92%));
+    --gradient-luxury: linear-gradient(135deg, hsl(30 45% 35%), hsl(35 80% 45%));
+
+    /* Shadows */
+    --shadow-luxury: 0 10px 30px -10px hsl(35 80% 45% / 0.3);
+    --shadow-warm: 0 4px 20px -4px hsl(30 45% 35% / 0.1);
+    --shadow-glow: 0 0 40px hsl(42 85% 65% / 0.4);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 30 15% 8%;
+    --foreground: 42 25% 95%;
+
+    --card: 30 20% 10%;
+    --card-foreground: 42 25% 95%;
+
+    --popover: 30 20% 10%;
+    --popover-foreground: 42 25% 95%;
+
+    --primary: 42 85% 65%;
+    --primary-foreground: 30 15% 8%;
+    --primary-glow: 42 90% 75%;
+
+    --secondary: 30 25% 18%;
+    --secondary-foreground: 42 25% 95%;
+
+    --muted: 30 20% 15%;
+    --muted-foreground: 40 10% 65%;
+
+    --accent: 35 65% 55%;
+    --accent-foreground: 42 25% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 42 25% 95%;
+
+    --border: 30 25% 18%;
+    --input: 30 25% 18%;
+    --ring: 42 85% 65%;
+
+    /* Dark mode gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(30 45% 25%), hsl(35 65% 35%));
+    --gradient-warm: linear-gradient(180deg, hsl(30 20% 10%), hsl(30 15% 8%));
+    --gradient-luxury: linear-gradient(135deg, hsl(30 25% 18%), hsl(35 45% 25%));
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
+  
+  .gradient-luxury {
+    background: var(--gradient-luxury);
+  }
+  
+  .shadow-luxury {
+    box-shadow: var(--shadow-luxury);
+  }
+  
+  .shadow-warm {
+    box-shadow: var(--shadow-warm);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+}
